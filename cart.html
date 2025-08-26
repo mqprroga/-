@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <div class="search">🔍 Поиск</div>
+            <div class="logo-text">POP MART</div>
+            <div class="avatar">👤</div>
+        </div>
+    </header>
+    <main class="cart-container">
+        <!-- Вариант с товарами (как в 2000.png) -->
+        <div id="cartWithItems">
+            <h1>Товары в корзине</h1>
+            
+            <div class="cart-item">
+                <div class="item-info">
+                    <h3>Подвеска SONIC</h3>
+                    <p class="price">1,599 ₽</p>
+                </div>
+                <button class="remove-btn">Удалить</button>
+            </div>
+            
+            <div class="cart-item">
+                <div class="item-info">
+                    <h3>Кролик ALEN</h3>
+                    <p class="price">1,599 ₽</p>
+                </div>
+                <button class="remove-btn">Удалить</button>
+            </div>
+            
+            <div class="cart-item">
+                <div class="item-info">
+                    <h3>Подвеска SO</h3>
+                    <p class="price">1,599 ₽</p>
+                </div>
+                <button class="remove-btn">Удалить</button>
+            </div>
+            
+            <div class="cart-actions">
+                <a href="/" class="back-btn">Назад</a>
+                <button class="checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+        
+        <!-- Вариант пустой корзины (как в 2001.png) -->
+        <div id="emptyCart" style="display: none;">
+            <h1>Корзина пуста</h1>
+            <p>В вашей корзине пока нет товаров</p>
+            <div class="cart-actions">
+                <a href="/" class="back-btn">Назад</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Проверяем, есть ли товары в корзине
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartItems = document.querySelectorAll('.cart-item');
+            
+            if (cartItems.length === 0) {
+                document.getElementById('cartWithItems').style.display = 'none';
+                document.getElementById('emptyCart').style.display = 'block';
+            }
+        });
+
+        // Обработчик для кнопок удаления
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.cart-item').remove();
+                
+                // Проверяем, остались ли товары
+                const remainingItems = document.querySelectorAll('.cart-item');
+                if (remainingItems.length === 0) {
+                    document.getElementById('cartWithItems').style.display = 'none';
+                    document.getElementById('emptyCart').style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
